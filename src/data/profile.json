@@ -1,0 +1,10 @@
+{
+  "name": "Your Name",
+  "tagline": "One sentence about what you do or care about.",
+  "bio": "Write a short introduction here. Who you are, what you work on, and what readers will find on this site.\n\nA second paragraph is optional. Leave a blank line between paragraphs.",
+  "email": "you@example.com",
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/YOUR_GITHUB_USERNAME" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/your-profile" }
+  ]
+}
