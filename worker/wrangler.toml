@@ -1,0 +1,11 @@
+name = "cms-auth"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Your site's address, no trailing slash. Only this site can receive the login token.
+ALLOWED_ORIGIN = "https://YOUR-SITE.pages.dev"
+
+# Secrets (set in the Cloudflare dashboard, not in this file):
+#   GITHUB_CLIENT_ID
+#   GITHUB_CLIENT_SECRET
