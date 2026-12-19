@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title="Blog" description="All posts">
+  <h1>Blog</h1>
+  {posts.length === 0 && <p class="muted">No posts yet. Write your first one at /admin.</p>}
+  <ul class="post-list">
+    {posts.map((p) => (
+      <li>
+        <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+        <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+        {p.data.description && <p class="muted">{p.data.description}</p>}
+      </li>
+    ))}
+  </ul>
+</Base>
