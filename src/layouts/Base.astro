@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import profile from '../data/profile.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = profile.tagline } = Astro.props;
+const fullTitle = title ? `${title} | ${profile.name}` : profile.name;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%232b59c3%22/></svg>" />
+  </head>
+  <body>
+    <header class="wrap bar">
+      <a class="site-name" href="/">{profile.name}</a>
+      <nav aria-label="Main">
+        <a href="/blog" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Blog</a>
+        <a href="/about" aria-current={path === '/about' || path === '/about/' ? 'page' : undefined}>About</a>
+      </nav>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap foot">
+      <span>© {new Date().getFullYear()} {profile.name}</span>
+      <span class="foot-links">
+        {profile.links.map((l) => <a href={l.url} rel="me noopener">{l.label}</a>)}
+      </span>
+    </footer>
+  </body>
+</html>
