@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import profile from '../data/profile.json';
+const paragraphs = profile.bio.split(/\n\s*\n/);
+---
+<Base title="About" description={profile.tagline}>
+  <article class="prose">
+    <h1>About</h1>
+    {paragraphs.map((p) => <p>{p}</p>)}
+    <h2>Get in touch</h2>
+    <p>Email: <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    <ul>
+      {profile.links.map((l) => <li><a href={l.url} rel="me noopener">{l.label}</a></li>)}
+    </ul>
+  </article>
+</Base>

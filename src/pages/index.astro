@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import profile from '../data/profile.json';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 5);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base>
+  <section class="hero">
+    <h1>{profile.name}</h1>
+    <p class="lede">{profile.tagline}</p>
+    <p><a href="/about">More about me</a></p>
+  </section>
+
+  <section>
+    <h2>Latest posts</h2>
+    {posts.length === 0 && <p class="muted">No posts yet. Write your first one at /admin.</p>}
+    <ul class="post-list">
+      {posts.map((p) => (
+        <li>
+          <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+          <a href={`/blog/${p.id}/`}>{p.data.title}</a>
+        </li>
+      ))}
+    </ul>
+    <p><a href="/blog">All posts</a></p>
+  </section>
+</Base>
