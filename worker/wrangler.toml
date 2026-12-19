@@ -4,8 +4,18 @@ compatibility_date = "2026-12-01"
 
 [vars]
 # Your site's address, no trailing slash. Only this site can receive the login token.
-ALLOWED_ORIGIN = "https://YOUR-SITE.pages.dev"
+ALLOWED_ORIGIN = "https://blog.alghadier.com"
+ADMIN_GITHUB_LOGIN = "Eng-Dimitri"
 
 # Secrets (set in the Cloudflare dashboard, not in this file):
 #   GITHUB_CLIENT_ID
 #   GITHUB_CLIENT_SECRET
+#   ADMIN_TOTP_SECRET
+
+[[durable_objects.bindings]]
+name = "MFA_STATE"
+class_name = "MfaState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MfaState"]
